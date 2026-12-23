@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffeaf2">
+<title>Umer's Secret Birthday ♡</title>
+<style>
+:root{--pink:#f66fa5;--deep:#bd356e;--ink:#6c2947;--pale:#fff0f6;--white:#fffafd}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(150deg,#fff9fc,#ffe1ed 52%,#fff5f9);font-family:Georgia,'Times New Roman',serif;color:var(--ink);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{max-width:720px;margin:auto;padding:16px 15px 50px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill,.music{border:1px solid #f8bfd5;background:#ffffffc9;border-radius:30px;padding:9px 12px;font:12px Arial,sans-serif;color:var(--ink)}
+.hero{text-align:center;padding:45px 8px 24px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b84e7a}
+h1{font-size:clamp(46px,12vw,78px);line-height:1;margin:15px 0;color:#d84380;font-weight:normal}
+h1 span{display:block;font-size:.43em;line-height:1.4;margin-top:13px;color:#8e3b60}
+p{font-size:16px;line-height:1.75}
+.hero p{max-width:480px;margin:16px auto 22px}
+.btn{border:0;border-radius:28px;padding:13px 19px;background:linear-gradient(135deg,#ff8fba,#ed4f91);color:white;box-shadow:0 8px 18px #df4d8725;margin:5px}
+.btn.light{background:#fff;border:1px solid #f6bfd4;color:var(--deep);box-shadow:none}
+.card{background:#ffffffd9;border:1px solid #ffd0e1;border-radius:23px;padding:22px;margin:15px 0;box-shadow:0 10px 28px #d74e7b0d}
+h2{font-size:26px;font-weight:normal;color:#d84380;margin:0 0 12px}
+.center{text-align:center}.hidden{display:none!important}
+input{width:100%;padding:13px 14px;border:1px solid #f4b5ce;border-radius:13px;background:#fff9fc;color:var(--ink);outline:none}
+.small{font:12px Arial,sans-serif;color:#a25c7a}
+.letter{white-space:pre-line;font-size:16px;line-height:1.9}
+.codebox{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.codeletter{background:#ffe4ef;border:1px solid #f7a9c8;border-radius:13px;padding:12px 15px;font:bold 20px Arial,sans-serif;letter-spacing:2px}
+.candle-area{padding:15px;background:#fff4f9;border-radius:18px}
+.cake{font-size:76px;line-height:1.2;user-select:none}
+.flames{font-size:26px;letter-spacing:8px;margin-bottom:-5px}
+.progress{height:6px;background:#ffe0ec;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:#ef639b;transition:width .3s}
+.joke{background:#fff4f9;border-radius:16px;padding:15px;line-height:1.7;min-height:70px}
+footer{text-align:center;padding:25px 0;font:12px Arial,sans-serif;color:#a25c7a}
+#toast{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#76294e;color:white;border-radius:22px;padding:12px 17px;font:13px Arial,sans-serif;z-index:5;width:max-content;max-width:90%;text-align:center}
+.spark{position:fixed;opacity:.32;pointer-events:none;font-size:22px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-17px) rotate(12deg)}}
+@media(min-width:600px){.hero{padding-top:60px}.card{padding:28px}}
+</style>
+</head>
+<body>
+<div class="spark" style="top:14%;left:6%">♡</div><div class="spark" style="top:34%;right:6%;animation-delay:1s">✦</div><div class="spark" style="top:72%;left:5%;animation-delay:2s">♡</div>
+<div class="wrap">
+<nav><span class="pill">TOP SECRET · FOR UMER ♡</span><button id="musicBtn" class="music">♫ Play song</button></nav>
+<header class="hero">
+<div class="kicker">December 25 · your special day</div>
+<h1>Hey, Umer!<span>Your birthday mission starts here 🎀</span></h1>
+<p>This isn't just a birthday wish. It's a tiny adventure made especially for you. Unlock each surprise one by one. 💗</p>
+<button class="btn" onclick="showSection('gate')">Start the surprise ✨</button>
+</header>
+
+<section class="card" id="gate">
+<h2>🔐 First, a secret code…</h2>
+<p>Every special person needs a secret password. Here's your hint:</p>
+<div class="codebox"><span class="codeletter">2</span><span class="codeletter">5</span><span class="codeletter">1</span><span class="codeletter">2</span></div>
+<p class="small center">Hint: the day and month of your birthday, written together (DDMM).</p>
+<input id="secretCode" inputmode="numeric" maxlength="4" placeholder="Enter your 4-digit secret code" aria-label="Secret code">
+<div class="center"><button class="btn" onclick="checkCode()">Unlock my gift 🔓</button></div>
+<p class="small center">Psst… try 2512 😉</p>
+</section>
+
+<section class="card hidden" id="letter">
+<h2>💌 A letter just for you</h2>
+<div class="letter">Dear Umer,
+
+Happy birthday to someone who makes ordinary moments feel a little more special. ♡
+
+I hope this year brings you peace when things feel heavy, courage for the dreams you keep close, and a thousand little reasons to smile.
+
+Thank you for the conversations, the laughs, the silly moments, and all the memories still waiting to happen. I may not always find the perfect words, but I hope you never forget that you matter to me.
+
+Keep dreaming big, keep smiling, and please keep being your wonderfully annoying self. 😭💗
+
+Today is your day. You deserve happiness, kindness, and all the beautiful things life has to offer.
+
+Happy birthday, Umer. With lots of love, ♡
+Your favourite person</div>
+<div class="center"><button class="btn" onclick="showSection('candle')">Next surprise 🎂</button></div>
+</section>
+
+<section class="card hidden center" id="candle">
+<h2>🎂 Make a birthday wish</h2>
+<p>Take a deep breath, make a wish in your heart, then tap the button to blow out your candles. ✨</p>
+<div class="candle-area">
+<div class="flames" id="flames">🕯️ 🕯️ 🕯️</div>
+<div class="cake" id="cake">🎂</div>
+<p id="candleMsg">Three little candles, one big wish.</p>
+<button class="btn" id="blowBtn" onclick="blowCandles()">Blow the candles 🌬️</button>
+</div>
+<div class="center"><button class="btn light hidden" id="wishBtn" onclick="showSection('funny')">Wish made! Continue 💗</button></div>
+</section>
+
+<section class="card hidden" id="funny">
+<h2>😂 Birthday rules for Umer</h2>
+<p>Tap to discover your official birthday responsibilities.</p>
+<div class="joke" id="joke">🎂 Rule #1: Accept compliments today. No “bas bas” allowed.</div>
+<div class="center"><button class="btn light" onclick="nextJoke()">Another rule 😌</button><button class="btn" onclick="showSection('final')">Final surprise 🎁</button></div>
+</section>
+
+<section class="card hidden center" id="final">
+<div style="font-size:44px">💝</div>
+<h2>Your final surprise</h2>
+<p id="finalText">One last thing is waiting for you…</p>
+<button class="btn" onclick="revealFinal()">Open your final gift 💌</button>
+<div class="progress"><div id="bar"></div></div>
+<p class="small" id="endNote">Made with a little pink, a little chaos, and lots of love.</p>
+</section>
+
+<footer>Made with ♡ just for Umer · 25 December 2026</footer>
+</div>
+<div id="toast"></div>
+<script>
+const sections=['gate','letter','candle','funny','final'];
+function showSection(id){
+  document.getElementById(id).classList.remove('hidden');
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+function checkCode(){
+  const code=document.getElementById('secretCode').value.trim();
+  if(code==='2512'){
+    showSection('letter');
+    toast('Correct! Your first surprise is unlocked 🔓💗');
+    document.getElementById('secretCode').blur();
+  }else{
+    toast('Not quite! Hint: DDMM — December 25 😉');
+    document.getElementById('secretCode').focus();
+  }
+}
+let blown=false;
+function blowCandles(){
+  if(blown)return;
+  blown=true;
+  document.getElementById('flames').textContent='✨ ✨ ✨';
+  document.getElementById('candleMsg').textContent='Candles blown! May your wish find its way to you. 💗';
+  document.getElementById('blowBtn').textContent='Wish sent into the universe ✨';
+  document.getElementById('wishBtn').classList.remove('hidden');
+  toast('Birthday wish sent! 🎂');
+}
+const jokes=[
+'🎂 Rule #1: Accept compliments today. No “bas bas” allowed.',
+'👑 Rule #2: You are the birthday king. Being dramatic is allowed.',
+'🍰 Rule #3: Cake calories are on holiday today. Officially.',
+'📱 Rule #4: Reply to birthday wishes before next birthday, please.',
+'😌 Rule #5: You may be extra cute today. We will review tomorrow.',
+'💗 Rule #6: Your gift includes unlimited teasing from your favourite person.'
+];let ji=0;
+function nextJoke(){ji=(ji+1)%jokes.length;document.getElementById('joke').textContent=jokes[ji]}
+let finalOpen=false;
+function revealFinal(){
+ finalOpen=!finalOpen;
+ document.getElementById('finalText').textContent=finalOpen?'Umer, I hope you always remember this: you are appreciated, you are important, and you deserve a life full of peaceful days, big dreams, and genuine happiness. Happy birthday! 💗🎂 And one more thing I want you to know: I love you more than words could ever explain. My heart holds so much love for you, more than I can ever put into a message. No matter how many ways I try to say it, it will never feel like enough. You mean so much to me, and I hope you always feel how deeply you are loved. ❤️':'One last thing is waiting for you…';
+ document.getElementById('bar').style.width=finalOpen?'100%':'0%';
+ document.getElementById('endNote').textContent=finalOpen?'Mission complete! Sending you the biggest birthday wishes ♡':'Made with a little pink, a little chaos, and lots of love.';
+ if(finalOpen)toast('All surprises unlocked! 💖');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2700)}
+
+/* A small original melody generated in-browser; it is not a commercial song. */
+let ctx=null,timer=null,idx=0;
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46,523.25,587.33,659.25,523.25];
+function note(freq,when,dur){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(.06,when+.04);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(ctx.destination);o.start(when);o.stop(when+dur+.04)}
+function tick(){if(!ctx)return;const n=ctx.currentTime;note(melody[idx%melody.length],n,.34);if(idx%3===0)note(melody[(idx+3)%melody.length]/2,n,.45);idx++}
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ const b=document.getElementById('musicBtn');
+ if(timer){clearInterval(timer);timer=null;if(ctx)ctx.suspend();b.textContent='♫ Play song';return}
+ try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();tick();timer=setInterval(tick,430);b.textContent='♫ Pause song'}catch(e){toast('Sorry, music is not supported in this browser.')}
+});
+</script>
+</body>
+</html>
